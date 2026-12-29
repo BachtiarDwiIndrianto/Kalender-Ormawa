@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Ormawa {
+  id        String   @id
+  nama      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("ormawa")
+}
+
+model Tempat {
+  id        String   @id
+  nama      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("tempat")
+}
+
+model TanggalPenting {
+  id             String   @id
+  judul          String
+  tanggalMulai   String   @map("tanggal_mulai")
+  tanggalSelesai String   @map("tanggal_selesai")
+  keterangan     String   @default("")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("tanggal_penting")
+}
+
+model Usulan {
+  id             String   @id
+  kodeLacak      String   @unique @map("kode_lacak")
+  nama           String
+  ormawa         String
+  ormawaKategori String   @map("ormawa_kategori")
+  tanggal        String
+  mulai          String
+  selesai        String
+  tempat         String
+  tempatKategori String   @map("tempat_kategori")
+  narahubung     String
+  keterangan     String   @default("")
+  status         String   @default("Menunggu")
+  alasan         String   @default("")
+  dibuatPada     String   @map("dibuat_pada")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([tanggal])
+  @@index([status])
+  @@map("usulan")
+}
+
+model Jadwal {
+  id         String   @id
+  usulanId   String?  @map("usulan_id")
+  nama       String
+  ormawa     String
+  tanggal    String
+  mulai      String
+  selesai    String
+  tempat     String
+  keterangan String   @default("")
+  diubahPada String   @map("diubah_pada")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([tanggal])
+  @@map("jadwal")
+}
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_setting")
+}

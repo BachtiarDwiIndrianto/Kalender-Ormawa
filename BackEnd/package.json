@@ -1,0 +1,26 @@
+{
+  "name": "kalender-acara-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch --watch-path=src src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "hash-password": "node src/scripts/hash-password.js"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "^8.0.1",
+    "argon2": "*",
+    "cors": "*",
+    "dotenv": "*",
+    "express": "^5.3.0",
+    "helmet": "*",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "*"
+  },
+  "devDependencies": {
+    "prisma": "^8.0.1"
+  }
+}

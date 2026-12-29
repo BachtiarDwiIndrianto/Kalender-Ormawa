@@ -1,0 +1,55 @@
+:root {
+  /* Warna utama sesuai design.md */
+  --color-orange: #F2600C;
+  --color-orange-light: #FF8336;
+  --color-orange-dark: #B84300;
+  --color-orange-dark-hover: #993700;
+  --color-navy: #0F3F87;
+  --color-navy-hover: #0B316B;
+  --color-lime: #E3FF9A;
+  --color-cream: #FCE6D4;
+  --color-surface: #FFF8F1;
+  --color-white: #FFFFFF;
+  --color-text: #1C2333;
+  --color-text-muted: #556075;
+  --color-border: #E8DCD2;
+  --color-border-strong: #D2C0B2;
+
+  /* Status label */
+  --status-pending-bg: #FFE8A3;
+  --status-pending-text: #5C4300;
+  --status-approved-bg: #CDEFD5;
+  --status-approved-text: #14532D;
+  --status-rejected-bg: #FAD4D4;
+  --status-rejected-text: #8A1C1C;
+  --status-cancelled-bg: #E4E6EB;
+  --status-cancelled-text: #3F4654;
+
+  /* Peringatan */
+  --warning-bg: #FFF3CD;
+  --warning-border: #F5C242;
+  --warning-text: #5C4300;
+  --danger-bg: #FDE8E8;
+  --danger-border: #E05252;
+  --danger-text: #8A1C1C;
+
+  /* Tipografi */
+  --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radius */
+  --radius-day: 10px;
+  --radius-btn: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 8px rgba(28, 35, 51, 0.06);
+  --shadow-md: 0 6px 20px rgba(28, 35, 51, 0.08);
+  --shadow-poster: 0 10px 28px rgba(242, 96, 12, 0.22);
+
+  /* Ukuran */
+  --touch-min: 44px;
+  --container-tablet: 640px;
+  --container-desktop: 1200px;
+}
