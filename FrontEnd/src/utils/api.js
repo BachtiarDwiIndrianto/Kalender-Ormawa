@@ -37,6 +37,15 @@ export async function apiRequest(path, options = {}) {
       ...options,
       headers,
     });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        ok: false,
+        status: res.status,
+        body: null,
+        networkError: true,
+      };
+    }
     const body = await res.json().catch(() => ({}));
     return {
       ok: res.ok,

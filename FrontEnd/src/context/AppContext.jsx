@@ -260,6 +260,20 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     let active = true;
+    let authSub = null;
+
+    if (isSupabaseConfigured && supabase) {
+      const { data: subData } = supabase.auth.onAuthStateChange(
+        (_event, session) => {
+          if (!active) return;
+          if (session?.access_token) {
+            setAdminToken(session.access_token);
+          }
+        },
+      );
+      authSub = subData?.subscription || null;
+    }
+
     (async () => {
       const res = await apiRequest('/bootstrap');
       if (!active) return;
@@ -283,6 +297,7 @@ export function AppProvider({ children }) {
     })();
     return () => {
       active = false;
+      authSub?.unsubscribe();
     };
   }, []);
 
@@ -337,6 +352,14 @@ export function AppProvider({ children }) {
         password,
       });
       if (error || !authData?.session?.access_token) {
+        const errMsg = (error?.message || '').toLowerCase();
+        if (errMsg.includes('email not confirmed')) {
+          return {
+            ok: false,
+            message:
+              'Email admin belum dikonfirmasi di Supabase. Pastikan "Auto Confirm User" dicentang.',
+          };
+        }
         return { ok: false, message: 'Email atau kata sandi admin salah.' };
       }
 
@@ -384,6 +407,19 @@ export function AppProvider({ children }) {
       return {
         ok: false,
         message: res.body?.message || 'Email atau kata sandi admin salah.',
+      };
+    }
+
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1');
+
+    if (!isLocalHost) {
+      return {
+        ok: false,
+        message:
+          'Konfigurasi login Supabase belum aktif di hosting. Pastikan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY diset di Environment Variables (Production) lalu Redeploy.',
       };
     }
 
