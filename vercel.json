@@ -1,7 +1,8 @@
 {
-  "buildCommand": "npm --prefix FrontEnd install && npm --prefix FrontEnd run build",
+  "buildCommand": "npm --prefix BackEnd install && npm --prefix FrontEnd install && npm --prefix FrontEnd run build",
   "outputDirectory": "FrontEnd/dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

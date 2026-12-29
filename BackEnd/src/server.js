@@ -20,7 +20,9 @@ const port = Number(process.env.PORT) || 3000;
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin:
+      process.env.CORS_ORIGIN ||
+      (process.env.VERCEL === '1' ? true : 'http://localhost:5173'),
     credentials: true,
   }),
 );
@@ -60,22 +62,36 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-async function start() {
-  assertProductionSecurity();
-  try {
-    await ensureSchema();
-    await ensureSeededIfEmpty();
-    console.log('Database siap dan terhubung.');
-  } catch (err) {
-    console.warn(
-      'Peringatan: Database belum dapat dihubungi saat startup:',
-      err.message || err.code,
-    );
-  }
+let initPromise = null;
 
+export function initApp() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      assertProductionSecurity();
+      try {
+        await ensureSchema();
+        await ensureSeededIfEmpty();
+        console.log('Database siap dan terhubung.');
+      } catch (err) {
+        console.warn(
+          'Peringatan: Database belum dapat dihubungi saat startup:',
+          err.message || err.code,
+        );
+      }
+    })();
+  }
+  return initPromise;
+}
+
+export default app;
+
+async function start() {
+  await initApp();
   app.listen(port, () => {
     console.log(`Server berjalan di http://localhost:${port}`);
   });
 }
 
-start();
+if (process.env.VERCEL !== '1') {
+  start();
+}
